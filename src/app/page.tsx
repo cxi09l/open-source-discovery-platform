@@ -16,7 +16,7 @@ export default function Home() {
       />
       <div className="page-header">
         <h1>Find small open source projects that need contributors</h1>
-        <p className="mb-8">
+        <p>
           Anyone can submit a project. The site owner reviews each one before
           it&apos;s listed.
         </p>
