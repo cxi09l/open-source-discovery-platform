@@ -27,12 +27,12 @@ export default function FaqPage() {
     <div className="page">
       <div className="page-header">
         <h1>FAQ</h1>
-        <p className="mb-8">
+        <p>
           Quick answers about this site, listing a project and contributing.
         </p>
       </div>
 
-      <div className="mx-auto max-w-3xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
+      <div className="mx-auto max-w-2xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
         <section className="py-6">
           <h2 className="mt-0">What is this site?</h2>
           <p>
@@ -170,7 +170,7 @@ export default function FaqPage() {
 
       <section
         id="support"
-        className="mx-auto mt-8 max-w-3xl rounded-lg border border-black/10 bg-white p-6"
+        className="mx-auto mt-8 max-w-2xl rounded-lg border border-black/10 bg-white p-6"
       >
         <h2 className="mt-0">Support the project</h2>
         <p className="mb-3">
