@@ -5,7 +5,7 @@ export default function SubmitProject() {
     <div className="page">
       <div className="page-header">
         <h1>Submit Project</h1>
-        <p className="mb-4 italic">
+        <p className="italic">
           Submissions aren&apos;t open yet. You can look at the form now to see
           what we&apos;ll ask for.
         </p>
