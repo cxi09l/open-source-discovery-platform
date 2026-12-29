@@ -76,7 +76,7 @@ body {
   }
 
   .page-header {
-    @apply text-center;
+    @apply mb-8 text-center;
   }
 
   .link {
