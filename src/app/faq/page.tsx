@@ -8,7 +8,7 @@ import {
 } from "@/lib/site";
 
 const description =
-  "Short answers to common questions about the Open Source Discovery Platform, listing projects, contributing, and getting in touch.";
+  "Short answers to common questions about Open Source Discovery Platform, listing a project, contributing and getting in touch.";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -27,12 +27,12 @@ export default function FaqPage() {
     <div className="page">
       <div className="page-header">
         <h1>FAQ</h1>
-        <p className="mb-8">
+        <p>
           Quick answers about this site, listing a project and contributing.
         </p>
       </div>
 
-      <div className="mx-auto max-w-3xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
+      <div className="mx-auto max-w-2xl divide-y divide-black/10 rounded-lg border border-black/10 bg-white px-6">
         <section className="py-6">
           <h2 className="mt-0">What is this site?</h2>
           <p>
@@ -76,7 +76,7 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">Are listed projects checked?</h2>
           <p>
-            The site owner looks at each one before listing it. A listing
+            Yes, each one is reviewed before it&apos;s listed. A listing
             isn&apos;t an endorsement, so read a project&apos;s own guides
             before you take part.
           </p>
@@ -96,9 +96,10 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">Will I hear back after submitting?</h2>
           <p>
-            If your project is listed, you&apos;ll see it on the projects page.
-            The site is run by one person, so there isn&apos;t a reply to every
-            submission.
+            There isn&apos;t a reply to every submission, but reviews usually
+            take about a week. If your project is accepted, you&apos;ll see it
+            on the projects page. If it hasn&apos;t appeared by then, it
+            probably wasn&apos;t accepted this time.
           </p>
         </section>
 
@@ -170,7 +171,7 @@ export default function FaqPage() {
 
       <section
         id="support"
-        className="mx-auto mt-8 max-w-3xl rounded-lg border border-black/10 bg-white p-6"
+        className="mx-auto mt-8 max-w-2xl rounded-lg border border-black/10 bg-white p-6"
       >
         <h2 className="mt-0">Support the project</h2>
         <p className="mb-3">
