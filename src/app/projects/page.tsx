@@ -35,7 +35,7 @@ export default function Projects() {
       />
       <div className="page-header">
         <h1>Open Source Projects</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-black/75">
+        <p className="mx-auto max-w-2xl text-black/75">
           Browse open source projects and filter by language, topic, and kind of
           help.
         </p>
