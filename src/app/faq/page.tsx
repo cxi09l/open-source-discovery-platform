@@ -56,8 +56,8 @@ export default function FaqPage() {
         <section className="py-6">
           <h2 className="mt-0">What projects can be listed?</h2>
           <p>
-            Public open source projects with a licence and a contributing guide.
-            See the full rules on{" "}
+            Small, public open source projects with a licence and a contributing
+            guide. See the full rules on{" "}
             <Link className="link" href="/guidelines">
               What can be listed
             </Link>
@@ -127,11 +127,11 @@ export default function FaqPage() {
             I&apos;m new to open source. Where do I start?
           </h2>
           <p>
-            Read our{" "}
+            Read{" "}
             <Link className="link" href="/new-to-open-source">
               New to open source?
-            </Link>{" "}
-            guide, then browse the{" "}
+            </Link>
+            , then browse the{" "}
             <Link className="link" href="/projects">
               projects page
             </Link>{" "}
