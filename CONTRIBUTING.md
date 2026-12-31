@@ -110,6 +110,10 @@ import { ExternalLink } from "lucide-react";
 
 4. Open http://localhost:3000 in your browser. Changes you make in `src/` show up straight away.
 
+### GitHub details
+
+The site reads each project's licence and last update from GitHub. That works without any setup, but GitHub allows only 60 requests an hour without a token. If the details go missing, copy `.env.example` to `.env.local` and add a token.
+
 ### Before you open a pull request
 
 Check that these pass:

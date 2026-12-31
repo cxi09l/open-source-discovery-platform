@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Projects from "@/app/projects/page";
-import { getProjects } from "@/lib/projects";
+import { getProjects, type Project } from "@/lib/projects";
 
 // Keep ProjectsBrowser suspended, as it is while the page loads (and with
 // JavaScript off), so the test sees the Suspense fallback.
@@ -12,10 +12,18 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
+vi.mock("@/lib/github", () => ({
+  withGitHubDetails: async (project: Project) => ({
+    ...project,
+    licence: "MIT",
+    lastUpdated: "2026-12-28T01:30:18Z",
+  }),
+}));
+
 describe("projects page loading fallback", () => {
-  it("shows the filter bar turned off, the count and the cards", () => {
+  it("shows the filter bar turned off, the count and the cards", async () => {
     const projects = getProjects();
-    render(<Projects />);
+    render(await Projects());
 
     expect(screen.getByLabelText("Search projects")).toBeDisabled();
     expect(screen.getByLabelText("Language")).toBeDisabled();
@@ -34,5 +42,10 @@ describe("projects page loading fallback", () => {
     const firstCard = screen.getByRole("link", { name: projects[0].name });
     expect(firstCard).toBeInTheDocument();
     expect(firstCard.closest("ul")?.parentElement).toHaveClass("mt-8");
+    // With what GitHub says about each project.
+    expect(screen.getAllByText("MIT")).toHaveLength(projects.length);
+    expect(screen.getAllByTitle("28 December 2026")).toHaveLength(
+      projects.length,
+    );
   });
 });

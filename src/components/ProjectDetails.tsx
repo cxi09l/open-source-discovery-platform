@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RelativeDate } from "@/components/RelativeDate";
 import { ProjectTags } from "@/components/ProjectTags";
+import { withGitHubDetails } from "@/lib/github";
 import {
   getIssuesUrl,
   getProjectBySlug,
@@ -17,10 +18,11 @@ export async function ProjectDetails({
   params,
 }: Pick<PageProps<"/projects/[slug]">, "params">) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
-  if (!project) {
+  const listed = getProjectBySlug(slug);
+  if (!listed) {
     notFound();
   }
+  const project = await withGitHubDetails(listed);
 
   const { owner } = getRepoDetails(project.repoUrl);
   const helpWantedUrl = `${project.repoUrl}/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22`;

@@ -27,7 +27,7 @@ export default function Privacy() {
       <div className="page-header">
         <h1>Privacy policy</h1>
         <p>
-          Last updated: <time dateTime="2026-12-29">29 December 2026</time>
+          Last updated: <time dateTime="2026-12-31">31 December 2026</time>
         </p>
       </div>
 
@@ -107,7 +107,8 @@ export default function Privacy() {
         topics, kinds of help needed and the date it was added are visible to
         everyone on this site. They are also in the site&apos;s public GitHub
         repository, where earlier versions stay in the history after a listing
-        is changed or removed.
+        is changed or removed. The site also shows each project&apos;s licence
+        and the date it was last updated, which it reads from GitHub.
       </p>
 
       <h2>Who else handles the data</h2>

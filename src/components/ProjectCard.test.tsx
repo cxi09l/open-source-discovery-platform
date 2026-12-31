@@ -51,6 +51,32 @@ describe("ProjectCard", () => {
     expect(screen.getByRole("time")).toHaveTextContent("Added yesterday");
   });
 
+  it("shows the licence and last update when GitHub gives them", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-15T12:00:00Z"));
+    const { rerender } = render(
+      <ProjectCard
+        project={{
+          ...project,
+          licence: "MIT",
+          lastUpdated: "2026-12-14T09:30:00Z",
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Licence:").parentElement).toHaveTextContent(
+      "Licence: MIT",
+    );
+    const updated = screen.getByText("Updated yesterday");
+    expect(updated).toHaveAttribute("title", "14 December 2026");
+    expect(screen.getByText("Added 3 days ago")).toBeVisible();
+
+    rerender(<ProjectCard project={project} />);
+    expect(screen.queryByText("Licence:")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Updated/)).not.toBeInTheDocument();
+    expect(screen.getByText("Added 3 days ago")).toBeVisible();
+  });
+
   it("shows the owner and description", () => {
     render(<ProjectCard project={project} />);
 

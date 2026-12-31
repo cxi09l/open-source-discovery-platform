@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ProjectFilters } from "@/components/ProjectFilters";
 import { ProjectList } from "@/components/ProjectList";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
+import { withGitHubDetails } from "@/lib/github";
 import {
   getProjectLanguages,
   getProjects,
@@ -56,8 +57,8 @@ function ProjectsFallback({
   );
 }
 
-export default function Projects() {
-  const projects = getProjects();
+export default async function Projects() {
+  const projects = await Promise.all(getProjects().map(withGitHubDetails));
   const languages = getProjectLanguages(projects);
   const topics = getProjectTopics(projects);
 
